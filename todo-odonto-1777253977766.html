@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Exclusiva para Todo Odonto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f5f5f2;
+            color: #1c1c1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: #ffffff;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        #CLIENT_LOGO_PLACEHOLDER {
+            font-size: 13px;
+            font-weight: 500;
+            color: #5a6878;
+        }
+        
+        .hero {
+            background: #1c1c1a;
+            padding: 4rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out 0.2s both;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80&auto=format&fit=crop') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .eyebrow {
+            color: #f0b800;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-subtitle {
+            color: #d0d0d0;
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+        
+        .section {
+            padding: 4rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .bg-white {
+            background: #ffffff;
+        }
+        
+        .bg-light {
+            background: #f5f5f2;
+        }
+        
+        .bg-dark {
+            background: #1c1c1a;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1c1c1a;
+        }
+        
+        .section-title.light {
+            color: #ffffff;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+        
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: #f0b800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #5a6878;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .section-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            animation: fadeIn 1.2s ease-out 0.6s both;
+        }
+        
+        .insights-grid {
+            display: grid;
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .insight-card {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            animation: fadeIn 1s ease-out 0.5s both;
+        }
+        
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .insight-emoji {
+            font-size: 2rem;
+        }
+        
+        .insight-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1c1c1a;
+        }
+        
+        .insight-description {
+            color: #5a6878;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background: #ffffff;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-title {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #1c1c1a;
+            margin-bottom: 1rem;
+        }
+        
+        .service-description {
+            color: #5a6878;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .services-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            animation: fadeIn 1.2s ease-out 0.8s both;
+        }
+        
+        .cta-section {
+            background: #1c1c1a;
+            padding: 5rem 1.5rem;
+            text-align: center;
+            animation: fadeIn 1s ease-out 0.7s both;
+        }
+        
+        .cta-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #ffffff;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #f0b800;
+            color: #1c1c1a;
+            font-weight: 700;
+            font-size: 1.125rem;
+            padding: 1.25rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(240, 184, 0, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(240, 184, 0, 0.4);
+        }
+        
+        .cta-logo {
+            margin-top: 3rem;
+            opacity: 0.6;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.25rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+            
+            .cta-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <svg viewBox="0 0 320 80" fill="none" style="height:34px;width:auto;">
+            <path d="M195 18 Q245 4 278 22" stroke="#b0b8c4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            <path d="M274 18 L278 22 L272 24" stroke="#b0b8c4" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="34" cy="68" r="3.5" fill="#b0b8c4"/>
+            <circle cx="46" cy="68" r="3.5" fill="#b0b8c4"/>
+            <text x="8" y="62" font-family="Cormorant Garamond,serif" font-size="58" font-weight="400" fill="#5a6878">Conecta</text>
+        </svg>
+        <div id="CLIENT_LOGO_PLACEHOLDER">
+            <span style="font-size:13px;font-weight:500;color:#5a6878;">Todo Odonto</span>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">Propuesta exclusiva para</div>
+            <h1 class="hero-title">Tus productos merecen llegar a más consultorios</h1>
+            <p class="hero-subtitle">Conectamos tu catálogo con los profesionales dentales que necesitan tus insumos</p>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <h2 class="section-title">Lo que encontramos</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">784</div>
+                <div class="stat-label">Seguidores en Instagram</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">9</div>
+                <div class="stat-label">Categorías de productos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Cobertura nacional Nicaragua</div>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=800&q=80&auto=format&fit=crop" alt="Instrumental odontológico" class="section-image">
+    </section>
+
+    <section class="section bg-light">
+        <h2 class="section-title">Lo que podría mejorar</h2>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-emoji">🔍</div>
+                    <div class="insight-title">Visibilidad de catálogo online</div>
+                </div>
+                <p class="insight-description">Notamos que muchos odontólogos buscan proveedores en Google y redes sociales. Una presencia digital optimizada permitiría que más profesionales encuentren tu inventario completo antes de hacer pedidos.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-emoji">📱</div>
+                    <div class="insight-title">Experiencia de compra móvil</div>
+                </div>
+                <p class="insight-description">Tus clientes potenciales revisan insumos entre pacientes desde su celular. Hay una oportunidad de crear un sistema de consulta y cotización rápida adaptado a su ritmo de trabajo.</p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-header">
+                    <div class="insight-emoji">🚀</div>
+                    <div class="insight-title">Alcance en nuevos mercados</div>
+                </div>
+                <p class="insight-description">Con envíos a todo el país establecidos, una estrategia digital enfocada podría atraer clínicas en ciudades secundarias que aún no conocen tu servicio de distribución.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section bg-white">
+        <h2 class="section-title">Cómo te ayudamos</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🛒</div>
+                <div class="service-title">Catálogo Digital Profesional</div>
+                <p class="service-description">Creamos un sistema visual donde dentistas pueden explorar tu inventario completo, ver especificaciones técnicas y solicitar cotizaciones al instante.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📲</div>
+                <div class="service-title">Marketing para Distribuidores</div>
+                <p class="service-description">Campañas en redes y Google dirigidas específicamente a odontólogos, clínicas y consultorios que buscan proveedores confiables de material dental.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <div class="service-title">Automatización de Pedidos</div>
+                <p class="service-description">Integramos WhatsApp Business con tu gestión de inventario para que las solicitudes de productos lleguen organizadas y listas para despacho.</p>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=800&q=80&auto=format&fit=crop" alt="Materiales dentales" class="services-image">
+    </section>
+
+    <section class="cta-section">
+        <p class="cta-text">Hablemos de cómo llevar tus productos a más profesionales de la salud dental</p>
+        <a href="https://wa.me/50588303082" class="cta-button">Hablemos →</a>
+        <div class="cta-logo">
+            <svg viewBox="0 0 320 80" fill="none" style="height:28px;width:auto;">
+                <path d="M195 18 Q245 4 278 22" stroke="#b0b8c4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+                <path d="M274 18 L278 22 L272 24" stroke="#b0b8c4" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="34" cy="68" r="3.5" fill="#b0b8c4"/>
+                <circle cx="46" cy="68" r="3.5" fill="#b0b8c4"/>
+                <text x="8" y="62" font-family="Cormorant Garamond,serif" font-size="58" font-weight="400" fill="#b0b8c4">Conecta</text>
+            </svg>
+        </div>
+    </section>
+</body>
+</html>
